@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>MangaLingo - Manga Translator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#090b12;--surface:#121622;--purple:#8b5cf6;--light:#a78bfa;--text:#f5f5fa;--muted:#9299ad;--border:#272e40}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+.navbar{height:75px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10}
+.logo{font-size:24px;font-weight:800;color:white;text-decoration:none}
+.logo span{color:var(--light)}
+nav{display:flex;gap:25px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+button{cursor:pointer}
+.nav-btn,.primary-btn,.upload-btn{background:var(--purple);color:white;padding:12px 20px;border-radius:8px;border:0;font-weight:bold;text-decoration:none;display:inline-block}
+.hero{min-height:550px;padding:90px 9%;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-content{max-width:580px}
+.badge{display:inline-block;padding:9px 14px;background:#8b5cf620;color:var(--light);border-radius:30px;font-size:11px;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.15;margin:25px 0;letter-spacing:-2px}
+h1 span{color:var(--light)}
+.hero-content p{color:var(--muted);line-height:1.8;margin-bottom:28px;font-size:14px}
+.languages{color:var(--muted);font-size:12px;margin-top:22px}
+.hero-card{width:350px;min-height:340px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.card-header,.card-footer{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.online{color:#4ade80;font-size:11px}
+.manga-art{height:235px;margin:25px 0;border-radius:10px;background:linear-gradient(145deg,#29213c,#161c2d);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px}
+.bubble{background:white;color:black;padding:20px 28px;border-radius:50%;font-size:24px}
+.manga-art p{color:#d5c8ff;font-size:12px}
+section{scroll-margin-top:85px}
+.translator,.features{padding:85px 9%;border-top:1px solid var(--border)}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-size:34px;margin:18px 0 12px}
+.heading p{color:var(--muted);font-size:13px}
+.workspace{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:24px}
+.panel h3{margin-bottom:22px}
+label{display:block;font-size:13px;font-weight:bold;margin:20px 0 10px}
+select{width:100%;padding:13px;background:#191f2e;color:white;border:1px solid var(--border);border-radius:8px}
+.mode label{font-weight:normal;color:var(--muted);margin:12px 0}
+.mode input{accent-color:var(--purple);margin-right:8px}
+.upload-box{padding:28px 12px;text-align:center;border:2px dashed #45405e;border-radius:12px;background:#8b5cf60a}
+.upload-box.dragover{border-color:var(--light);background:#8b5cf620}
+.upload-icon{font-size:38px;color:var(--light)}
+.upload-box h3{font-size:14px;margin:12px}
+.upload-box p,.upload-box small{color:var(--muted);font-size:11px}
+.upload-btn{margin:15px}
+.translate-btn{width:100%;padding:15px;margin-top:20px;background:var(--purple);color:white;border:0;border-radius:9px;font-weight:bold}
+.preview-header,.result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.preview-header h3,.result-header h3{font-size:15px}
+.preview-area{min-height:350px;background:#0b0e17;border-radius:10px;padding:15px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.empty-state{text-align:center;color:var(--muted)}
+.empty-icon{font-size:45px;margin-bottom:12px}
+.empty-state h3{color:white;font-size:14px;margin-bottom:8px}
+.empty-state p{font-size:11px}
+.manga-thumb{width:100%;max-width:220px;max-height:300px;object-fit:contain;border-radius:5px}
+.file-item{color:var(--muted);font-size:11px;margin-top:10px;overflow-wrap:anywhere}
+.results{margin-top:22px;min-height:130px}
+.placeholder{color:var(--muted);font-size:13px;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.feature-card{padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.feature-icon{font-size:28px;margin-bottom:18px}
+.feature-card h3{font-size:14px;margin-bottom:12px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:1.8}
+footer{padding:45px 9%;text-align:center;border-top:1px solid var(--border)}
+footer p{color:var(--muted);font-size:12px;margin:15px}
+footer small{color:var(--muted);font-size:10px}
+@media(max-width:850px){
+.hero{flex-direction:column;align-items:flex-start;padding:70px 6%}
+.hero-card{width:100%}
+.workspace{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+nav{display:none}
+.translator,.features{padding:70px 6%}
+}
+@media(max-width:480px){
+.navbar{padding:0 5%}
+.logo{font-size:20px}
+.nav-btn{font-size:11px;padding:10px}
+.feature-grid{grid-template-columns:1fr}
+h1{font-size:40px}
+.panel{padding:17px}
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+<a href="#" class="logo">Manga<span>Lingo</span></a>
+<nav>
+<a href="#home">Home</a>
+<a href="#translator">Translator</a>
+<a href="#features">Features</a>
+</nav>
+<a href="#translator" class="nav-btn">Get Started</a>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="badge">✦ YOUR AI MANGA TRANSLATOR</div>
+<h1>Manga Without<br><span>Language Barriers.</span></h1>
+<p>Translate Japanese, Korean, Chinese and other manga into English. Enjoy your favourite stories without worrying about language barriers.</p>
+<a href="#translator" class="primary-btn">Start Translating →</a>
+<div class="languages">Japanese · Korean · Chinese · English</div>
+</div>
+<div class="hero-card">
+<div class="card-header">
+<span>MANGA PREVIEW</span>
+<span class="online">● ONLINE</span>
+</div>
+<div class="manga-art">
+<div class="bubble">こんにちは!</div>
+<p>Your manga journey starts here.</p>
+</div>
+<div class="card-footer">
+<span>Japanese → English</span>
+<span>✦ MangaLingo</span>
+</div>
+</div>
+</section>
+<section class="translator" id="translator">
+<div class="heading">
+<div class="badge">TRANSLATION WORKSPACE</div>
+<h2>Translate Your Manga</h2>
+<p>Upload your manga pages or chapter below.</p>
+</div>
+<div class="workspace">
+<div class="panel">
+<h3>Translation Settings</h3>
+
+Source Language
+<option value="auto">Auto Detect</option>
+<option value="jpn">Japanese</option>
+<option value="kor">Korean</option>
+<option value="chi_sim">Chinese Simplified</option>
+<option value="chi_tra">Chinese Traditional</option>
+</select>
+
+Target Language
+<option value="en">English</option>
+</select>
+
+Translation Mode
+
+<div class="mode">
+<label><input type="radio" name="mode" value="text" checked>Text Translation</label>
+<label><input type="radio" name="mode" value="replace">Replace Original Text</label>
+</div>
+
+Upload Manga
+
+<div class="upload-box" id="dropArea">
+<div class="upload-icon">↑</div>
+<h3>Upload your manga</h3>
+<p>Drag and drop files here or browse.</p>
+<input type="file" id="mangaFiles" accept="image/jpeg,image/png,image/webp,.zip,.pdf" multiple hidden>
+<button type="button" class="upload-btn" id="chooseFiles">Choose Files</button>
+<br>
+<small>JPG, PNG, WEBP, ZIP, PDF</small>
+</div>
+<div id="fileList"></div>
+
+✦ Translate Manga
+
+</div>
+<div class="panel">
+<div class="preview-header">
+<h3>Manga Preview</h3>
+<span id="pageCount">0 files</span>
+</div>
+<div id="previewArea" class="preview-area">
+<div class="empty-state">
+<div class="empty-icon">▧</div>
+<h3>No Manga Uploaded</h3>
+<p>Your manga preview will appear here.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="panel results">
+<div class="result-header">
+<h3>Translation Results</h3>
+<span class="online">READY</span>
+</div>
+<div id="translationResults">
+<p class="placeholder">Your translated text will appear here.</p>
+</div>
+</div>
+</section>
+<section class="features" id="features">
+<div class="heading">
+<div class="badge">WHY MANGALINGO?</div>
+<h2>Everything You Need</h2>
+<p>A simple workspace for manga translation.</p>
+</div>
+<div class="feature-grid">
+<div class="feature-card">
+<div class="feature-icon">🌏</div>
+<h3>Multiple Languages</h3>
+<p>Japanese, Korean, Chinese and more.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📖</div>
+<h3>Manga Reader</h3>
+<p>Preview your manga pages in one place.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">✨</div>
+<h3>AI Translation</h3>
+<p>Designed for an intelligent translation experience.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🖼️</div>
+<h3>Image Translation</h3>
+<p>Planned text recognition and image replacement.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<a href="#" class="logo">Manga<span>Lingo</span></a>
+<p>Breaking language barriers, one manga page at a time.</p>
+<small>© 2026 MangaLingo. All rights reserved.</small>
+</footer>
+<script>
+const fileInput=document.getElementById("mangaFiles");
+const previewArea=document.getElementById("previewArea");
+const fileList=document.getElementById("fileList");
+const pageCount=document.getElementById("pageCount");
+const dropArea=document.getElementById("dropArea");
+let uploadedFiles=[];
+let previewURLs=[];
+document.getElementById("chooseFiles").addEventListener("click",()=>{
+fileInput.click();
+});
+function clearPreviews(){
+previewURLs.forEach(url=>URL.revokeObjectURL(url));
+previewURLs=[];
+}
+function handleFiles(files){
+const selected=Array.from(files);
+const valid=selected.filter(file=>{
+const name=file.name.toLowerCase();
+return ["image/jpeg","image/png","image/webp","application/pdf","application/zip"].includes(file.type)||name.endsWith(".zip")||name.endsWith(".pdf");
+});
+if(valid.length!==selected.length){
+alert("Some files are not supported.");
+}
+uploadedFiles=uploadedFiles.concat(valid);
+renderFiles();
+}
+function renderFiles(){
+clearPreviews();
+fileList.innerHTML="";
+previewArea.innerHTML="";
+if(uploadedFiles.length===0){
+previewArea.innerHTML='<div class="empty-state"><div class="empty-icon">▧</div><h3>No Manga Uploaded</h3><p>Your manga preview will appear here.</p></div>';
+pageCount.textContent="0 files";
+return;
+}
+uploadedFiles.forEach((file,index)=>{
+const item=document.createElement("div");
+item.className="file-item";
+item.textContent=(index+1)+". "+file.name;
+fileList.appendChild(item);
+if(file.type.startsWith("image/")){
+const url=URL.createObjectURL(file);
+previewURLs.push(url);
+const img=document.createElement("img");
+img.src=url;
+img.className="manga-thumb";
+img.alt="Manga preview";
+previewArea.appendChild(img);
+}else{
+const info=document.createElement("div");
+info.className="file-item";
+info.textContent="📁 "+file.name+" - Uploaded";
+previewArea.appendChild(info);
+}
+});
+pageCount.textContent=uploadedFiles.length+" files";
+}
+fileInput.addEventListener("change",event=>{
+handleFiles(event.target.files);
+fileInput.value="";
+});
+dropArea.addEventListener("dragover",event=>{
+event.preventDefault();
+dropArea.classList.add("dragover");
+});
+dropArea.addEventListener("dragleave",()=>{
+dropArea.classList.remove("dragover");
+});
+dropArea.addEventListener("drop",event=>{
+event.preventDefault();
+dropArea.classList.remove("dragover");
+handleFiles(event.dataTransfer.files);
+});
+document.getElementById("translateBtn").addEventListener("click",()=>{
+const results=document.getElementById("translationResults");
+if(uploadedFiles.length===0){
+alert("Please upload manga files first!");
+return;
+}
+const source=document.getElementById("sourceLanguage").value;
+const mode=document.querySelector('input[name="mode"]:checked').value;
+results.innerHTML=`
+<p style="color:#a78bfa;font-weight:bold">Files uploaded successfully!</p>
+<br>
+<p class="placeholder">Source language: ${source}</p>
+<p class="placeholder">Translation mode: ${mode==="text"?"Text Translation":"Replace Original Text"}</p>
+<br>
+<p class="placeholder">The OCR and translation engine has not been connected yet. This is the frontend preview.</p>
+`;
+});
+</script>
+</body>
+</html>
